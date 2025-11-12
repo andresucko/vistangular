@@ -1,0 +1,70 @@
+
+<div class="fixed inset-0 bg-black bg-opacity-60 z-40 flex items-center justify-center p-4" (click)="closeModal.emit()">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto" (click)="$event.stopPropagation()">
+    <div class="sticky top-0 bg-white border-b border-gray-200 p-5 z-10 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-wand-magic-sparkles text-2xl text-amber-500"></i>
+        <h2 class="text-2xl font-bold text-gray-800">AI Recipe Suggestions</h2>
+      </div>
+      <button (click)="closeModal.emit()" class="text-gray-400 hover:text-gray-700 w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+    <div class="p-6">
+      @if (isLoading()) {
+        <div class="flex flex-col items-center justify-center text-center py-20">
+          <div class="loader"></div>
+          <p class="text-lg font-semibold text-gray-700 mt-4">Generating delicious ideas...</p>
+          <p class="text-gray-500">Our AI chef is working its magic!</p>
+        </div>
+      } @else if (error()) {
+        <div class="text-center py-20 px-6 bg-red-50 rounded-lg">
+          <i class="fa-solid fa-circle-exclamation text-5xl text-red-400"></i>
+          <p class="mt-4 text-lg font-semibold text-red-700">Oops, something went wrong!</p>
+          <p class="text-red-600">{{ error() }}</p>
+        </div>
+      } @else {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          @for(recipe of recipes(); track recipe.name) {
+            <div class="bg-gray-50 rounded-xl border border-gray-200 overflow-hidden flex flex-col">
+              <div class="p-5">
+                <h3 class="text-xl font-bold text-gray-800">{{ recipe.name }}</h3>
+                <span class="text-xs font-semibold bg-green-100 text-green-800 px-2 py-0.5 rounded-full">{{ recipe.cuisine_type }}</span>
+                <p class="text-sm text-gray-600 mt-2 h-16">{{ recipe.description }}</p>
+                <div class="text-sm text-gray-500 mt-3 flex items-center gap-2">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>{{ recipe.prep_time_minutes }} mins</span>
+                </div>
+              </div>
+              <div class="p-5 bg-white border-t border-gray-200 flex-grow">
+                <h4 class="font-semibold text-gray-700 mb-2">Ingredients</h4>
+                <ul class="space-y-1 text-sm">
+                  @for(ingredient of recipe.ingredients; track ingredient.name) {
+                    <li class="flex items-start gap-2">
+                      <i 
+                        class="fa-solid mt-1"
+                        [class.fa-check-circle]="ingredient.status === 'owned'"
+                        [class.text-green-500]="ingredient.status === 'owned'"
+                        [class.fa-plus-circle]="ingredient.status === 'missing'"
+                        [class.text-amber-500]="ingredient.status === 'missing'"></i>
+                      <span><strong>{{ ingredient.quantity }}</strong> {{ ingredient.name }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+              <div class="p-5 bg-gray-50 border-t border-gray-200">
+                <h4 class="font-semibold text-gray-700 mb-2">Instructions</h4>
+                <ol class="list-decimal list-inside space-y-2 text-sm text-gray-600">
+                  @for(instruction of recipe.instructions; track instruction) {
+                    <li>{{ instruction }}</li>
+                  }
+                </ol>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

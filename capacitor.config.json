@@ -1,0 +1,8 @@
+{
+  "appId": "com.vistalist.app",
+  "appName": "VistaList",
+  "webDir": "dist/browser",
+  "server": {
+    "androidScheme": "https"
+  }
+}
