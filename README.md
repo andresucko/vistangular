@@ -1,4 +1,4 @@
-# VistaList - Asistente de Compras con IA
+# VistaList - Asistente de Compras
 
 ¡Bienvenido a VistaList! Una aplicación de lista de compras inteligente diseñada para simplificar tus compras y inspirarte en la cocina con sugerencias de recetas generadas por IA.
 
